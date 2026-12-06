@@ -1,8 +1,2 @@
-import os,json,re
-w=lambda s:re.findall(r'\w+',s)
-n=lambda s:[x for x in w(s)if x[0].isupper()]
-T='yay happy hug sad nap tired calm anxious vent angry hype excited alone lonely game bored'.split()
-I=os.getenv('MAKEFUN_INPUT_DIR')
-i=os.listdir(I)[0]
-a,b,h,s=json.load(open(I+'/'+i)).values()
-json.dump({'reply':' '.join((a,T[T.index(b)-1],*[y for l in [x[6:]for x in h if x[5]<':']if {x for x in w(s.lower())if x[2:]}&{*w(l.lower())}for y in n(l)],b)),'remember':n(s)},open(os.getenv('MAKEFUN_OUTPUT_DIR')+'/'+i[:-2]+'out','w'))
+import os,json,re;w=os.environ['MAKEFUN_INPUT_DIR'];n=os.listdir(w)[0];a,b,h,w=json.load(open(w+'/'+n)).values();w=re.findall(r'\w+',w);r={w.lower()for w in w if w[2:]};json.dump({'remember':[w for w in w if w[0].isupper()],'reply':' '.join([a,{'ap':'yay','ad':'hug','ir':'nap','nx':'calm','ng':'vent','xc':'hype','on':'alone','or':'game'}[b[1:3]]]+[w for w in h if w[0]>'d'for w in[re.findall(r'\w+',w[6:])]if r&{w.lower()for w in w}for w in w if w[0].isupper()]+[b])},open(os.environ['MAKEFUN_OUTPUT_DIR']+'/'+n[:-2]+'out','w'))
+# remember before reply
